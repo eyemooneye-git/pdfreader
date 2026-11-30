@@ -13,7 +13,7 @@ from pathlib import Path
 from PySide6.QtCore import QSettings
 
 APP_NAME = "pdfreader"
-SETTINGS_FILE_NAME = "pdfreader.ini"
+SETTINGS_FILE_NAME = "settings.ini"
 
 
 def project_root() -> Path:

@@ -30,7 +30,7 @@
 - 打印（一页一张纸，自动缩放）
 - 最近打开、启动页、拖放 PDF 到窗口
 - 单实例：从资源管理器再打开一个 PDF，会在已有窗口里新建标签
-- 完全不写注册表：窗口大小、侧栏宽度、主题、最近文件都保存在 `%LOCALAPPDATA%\pdfreader\pdfreader.ini`
+- 完全不写注册表：窗口大小、侧栏宽度、主题、最近文件都保存在 `%LOCALAPPDATA%\pdfreader\settings.ini`
 - 界面跟随 Windows 显示语言：中文系统显示中文，其他系统显示英文
 
 ## 快速开始
@@ -48,7 +48,7 @@
 程序**不写注册表**。所有状态都保存在：
 
 ```text
-%LOCALAPPDATA%\pdfreader\pdfreader.ini
+%LOCALAPPDATA%\pdfreader\settings.ini
 ```
 
 包括窗口大小与位置、导航栏宽度、深色模式和最近打开的文件。删掉这个文件就恢复默认设置。
@@ -173,10 +173,10 @@ pdfreader/
 - **渲染**：页面按约 512 px 的小块分块渲染。拖动滚动条时先显示低分辨率整页预览，停止移动约 60 ms 后再逐块补齐清晰内容并合成完整页位图；单块只有几毫秒，事件循环始终能处理滚动条。缓存当前页附近的页面，离屏页面自动释放，避免大文档吃内存。高倍缩放时限制渲染分辨率。
 - **选字**：按字符命中（`page.get_text("rawdict")`），拖动时取起止字符之间的连续区间，因此可以只选单词的一部分，而不是整词/整行；按块/行拼成文本，中文、标点、英文空格分别处理。旋转页会用 `page.rotation_matrix` 把坐标映射到显示坐标。
 - **搜索**：每页调用 `page.search_for`，用 0ms 的 `QTimer` 分块处理，每块最多 6 页，避免大文档卡住 UI；命中总数上限 3000。
-- **缩略图**：同样是分块生成，每次最多 4 页；单列缩略图始终在侧栏中居中，侧栏宽度保存在 `%LOCALAPPDATA%\pdfreader\pdfreader.ini` 中，下次启动继续使用。
+- **缩略图**：同样是分块生成，每次最多 4 页；单列缩略图始终在侧栏中居中，侧栏宽度保存在 `%LOCALAPPDATA%\pdfreader\settings.ini` 中，下次启动继续使用。
 - **界面语言**：启动时读取 Windows 的显示语言；中文系统使用中文，英语及其他所有语言使用英文，不做运行时切换。调试时可用环境变量 `PDFREADER_LANG=zh` 或 `PDFREADER_LANG=en` 强制指定。
 - **单实例**：`QLocalServer` / `QLocalSocket`，第二个进程把文件路径发给已有窗口后退出。
-- **配置**：`QSettings` 使用显式 INI 格式，文件位于 `%LOCALAPPDATA%\pdfreader\pdfreader.ini`；程序没有任何注册表读写代码。
+- **配置**：`QSettings` 使用显式 INI 格式，文件位于 `%LOCALAPPDATA%\pdfreader\settings.ini`；程序没有任何注册表读写代码。
 
 ## 已知限制
 
